@@ -23,13 +23,13 @@ public class ItemController {
 
     @PostMapping
     @Validated(Marker.OnCreate.class)
-    public ItemDto add(@Valid @RequestBody RequestItemDto requestItemDto, @RequestHeader("X-Sharer-User-Id") long userId) {
+    public ItemDto add(@Valid @RequestBody RequestItemDto requestItemDto, @RequestHeader(HttpHeadersNames.X_SHARER_USER_ID) long userId) {
         return itemService.add(userId, requestItemDto);
     }
 
     @PatchMapping("/{itemsId}")
     public ItemDto update(@PathVariable long itemsId, @RequestBody RequestItemDto requestItemDto,
-                          @RequestHeader("X-Sharer-User-Id") Long userId) {
+                          @RequestHeader(HttpHeadersNames.X_SHARER_USER_ID) Long userId) {
 
         return itemService.update(itemsId, requestItemDto, userId);
     }
